@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="St. John A.M.E. Church Indianapolis">
+<title>St. John A.M.E. Church — Indianapolis</title>
+<rect width="512" height="512" rx="96" fill="#06271e"/>
+<rect x="17" y="17" width="478" height="478" rx="85" fill="none" stroke="#cfaa65" stroke-width="5"/>
+<circle cx="256" cy="170" r="120" fill="#0c4232"/>
+<image x="154" y="73" width="204" height="204" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEVibWiboJnd3tZVlnRYz5D9anAcJyQ3V0vciIorRDxdqYKfj3PffYAuxXU1qG2cenq+w7rAxbwGJx6xjVAKKiIYNS3++/InOTRwWlfit2g0NTVVWFdISEjVeX00S0RHWVS36FvhAAABJUlEQVR42qWT2XKDMAxFJUzMUtJFkezWZvn/v6xESciUJGTaO9h+0EHbSEA7gvk+3dYZON3XDCzoDZllBu4mMAMP7EY8A9RDVw/1oOo6fWvcAIeDfos6Pb8BhLfPVeg2HiDO3eKR7XFlu/UAZpIkht0AXnxmjjF6PaIe3AbIINKn5H1KzQy4QkUSigXoc0UiTWpEWNoSmoB+xGugn8ydt6sqy6oKH5bwCkCfaUTTSFC2kbAIBfIFOEHKkTwUGFnc0enPPL0HWIEpW4wptD8RqMKR8RoQyP1IE2gx2gVPjRVxHYKmPoKnZF1SB3yexoALwATgoYpR7e5ixwL9ZR44Q07weiwtQ/patQ4MZK8FAN+fqAbQpT+O3L+B3b14uFl7u/nMdn8DkAhDKoU9XygAAAAASUVORK5CYII="/>
+<path d="M150 295H362" stroke="#d9ad60" stroke-width="3"/>
+<text x="256" y="367" font-family="Georgia,serif" font-size="54" font-weight="bold" text-anchor="middle" fill="#fffaf1">ST. JOHN</text>
+<text x="256" y="413" font-family="Arial,sans-serif" font-size="27" font-weight="bold" text-anchor="middle" letter-spacing="3" fill="#dfb876">A.M.E. CHURCH</text>
+<text x="256" y="450" font-family="Arial,sans-serif" font-size="15" font-weight="bold" text-anchor="middle" letter-spacing="3" fill="#fffaf1">INDIANAPOLIS</text>
+</svg>

@@ -244,6 +244,24 @@ footer{background:#111b17;color:#fff;padding:46px 0 22px}.footer-top{display:gri
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; }
 }
+
+/* Faith page: fixed, direction-aware navigation with measured layout offset.
+   The fixed layer is independent of the long reading sections below it. */
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+body {
+  padding-top: var(--faith-header-height, 96px);
+}
+html {
+  scroll-padding-top: calc(var(--faith-header-height, 96px) + 14px);
+}
+@media (max-width: 900px) {
+  body { padding-top: var(--faith-header-height, 77px); }
+}
 </style>
 </head><body><a class="skip" href="#content">Skip to main content</a><header class="site-header" id="home">
 <div class="head-inner">
@@ -482,6 +500,25 @@ footer{background:#111b17;color:#fff;padding:46px 0 22px}.footer-top{display:gri
   if (menuButton) menuButton.addEventListener('click', show);
   if (typeof reducedMotion.addEventListener === 'function')
     reducedMotion.addEventListener('change', show);
+})();
+</script>
+
+<script>
+/* Keep the space beneath the fixed faith navigation accurate on every screen. */
+(() => {
+  'use strict';
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  function syncHeaderHeight() {
+    document.documentElement.style.setProperty(
+      '--faith-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px'
+    );
+  }
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(syncHeaderHeight).observe(header);
+  }
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
 })();
 </script>
 </body></html>

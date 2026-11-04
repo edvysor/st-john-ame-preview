@@ -211,6 +211,13 @@ footer{background:#111b17;color:#fff;padding:46px 0 22px}.footer-top{display:gri
 .article-theme>summary .plus .disclosure-chevron,.article-entry>summary .article-expand .disclosure-chevron{transition:transform .2s ease;transform:rotate(0deg)}
 .article-theme[open]>summary .plus .disclosure-chevron,.article-entry[open]>summary .article-expand .disclosure-chevron{transform:rotate(180deg)}
 .article-theme>summary:hover .plus,.article-entry>summary:hover .article-expand{background:#e3ebe0}
+/* Articles of Religion: use chevrons ONLY. The generic FAQ stylesheet
+   also adds +/− with summary::after; prevent those extra controls here. */
+.article-theme > summary::after,
+.article-entry > summary::after {
+  content: none !important;
+  display: none !important;
+}
 @media(prefers-reduced-motion:reduce){.disclosure-chevron{transition:none!important}}
 </style>
 </head><body><a class="skip" href="#content">Skip to main content</a><header class="site-header" id="home">

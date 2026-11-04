@@ -219,6 +219,31 @@ footer{background:#111b17;color:#fff;padding:46px 0 22px}.footer-top{display:gri
   display: none !important;
 }
 @media(prefers-reduced-motion:reduce){.disclosure-chevron{transition:none!important}}
+
+/* St. John navigation: sticky at top, auto-hides gently only on downward scroll. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 280ms cubic-bezier(.22, .7, .25, 1), opacity 220ms ease, box-shadow 220ms ease;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, .12);
+}
+.site-header.header-is-hidden:not(:focus-within) {
+  transform: translate3d(0, -102%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.site-header:focus-within {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
 </style>
 </head><body><a class="skip" href="#content">Skip to main content</a><header class="site-header" id="home">
 <div class="head-inner">
@@ -388,6 +413,75 @@ footer{background:#111b17;color:#fff;padding:46px 0 22px}.footer-top{display:gri
       else mountPlayer(frame);
     });
   });
+})();
+</script>
+
+<script>
+/* Direction-aware sticky navigation for both desktop and mobile. */
+(() => {
+  'use strict';
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const nav = document.getElementById('mainNav');
+  const menuButton = document.getElementById('menuButton');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const show = () => header.classList.remove('header-is-hidden');
+  const menuOpen = () => !!(nav && nav.classList.contains('is-open'));
+  let previousY = Math.max(0, window.scrollY);
+  let direction = 0;
+  let travel = 0;
+  let scheduled = false;
+
+  function update() {
+    scheduled = false;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - previousY;
+    previousY = y;
+
+    // Keep navigation visible for the first section, mobile menu, keyboard focus,
+    // and users requesting reduced motion.
+    if (y < Math.max(150, header.offsetHeight + 65) ||
+        menuOpen() || header.contains(document.activeElement) ||
+        reducedMotion.matches) {
+      show();
+      travel = 0;
+      direction = 0;
+      return;
+    }
+
+    // Ignore slight finger/trackpad movements to avoid flickering.
+    const nextDirection = Math.sign(delta);
+    if (nextDirection === 0) return;
+    travel = nextDirection === direction ? travel + Math.abs(delta) : Math.abs(delta);
+    direction = nextDirection;
+    if (travel < 14) return;
+
+    if (direction > 0) header.classList.add('header-is-hidden');
+    else show();
+    travel = 0;
+  }
+
+  function onScroll() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    previousY = Math.max(0, window.scrollY);
+    travel = 0;
+    show();
+  }, { passive: true });
+  window.addEventListener('pageshow', () => {
+    previousY = Math.max(0, window.scrollY);
+    travel = 0;
+    show();
+  });
+  header.addEventListener('focusin', show);
+  if (menuButton) menuButton.addEventListener('click', show);
+  if (typeof reducedMotion.addEventListener === 'function')
+    reducedMotion.addEventListener('change', show);
 })();
 </script>
 </body></html>
